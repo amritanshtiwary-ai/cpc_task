@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bricknet | Expert Construction Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        .modal-active { overflow: hidden; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+    <!-- Testimonials Section -->
+    <section class="py-16 px-6 max-w-7xl mx-auto">
+        <div class="text-center mb-12">
+            <h2 class="text-sm font-bold uppercase tracking-widest text-orange-600 mb-2">Testimonials</h2>
+            <h3 class="text-3xl md:text-4xl font-bold mb-4">What Our Clients Say</h3>
+            <p class="text-gray-600 max-w-2xl mx-auto">Hear from those who've built with us and see how we brought their visions to life.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 italic">
+                <p class="text-lg mb-6 text-gray-700 leading-relaxed">"Bricknet exceeded all expectations. Our home turned out better than we dreamed! Their team was professional, skilled, and attentive."</p>
+                <div class="not-italic flex items-center gap-4">
+                    <div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center font-bold text-orange-600">ES</div>
+                    <div>
+                        <p class="font-bold text-gray-900">Emily Santos</p>
+                        <p class="text-sm text-gray-500">Residential Client</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 italic">
+                <p class="text-lg mb-6 text-gray-700 leading-relaxed">"From consultation to handover, their team was responsive, professional, and reliable. Bricknet expertly managed our office complex construction."</p>
+                <div class="not-italic flex items-center gap-4">
+                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center font-bold text-blue-600">ML</div>
+                    <div>
+                        <p class="font-bold text-gray-900">Mark Li</p>
+                        <p class="text-sm text-gray-500">Commercial Developer</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="py-16 px-6 max-w-7xl mx-auto">
+        <div class="text-center mb-12">
+            <h2 class="text-sm font-bold uppercase tracking-widest text-orange-600 mb-2">Pricing</h2>
+            <h3 class="text-3xl md:text-4xl font-bold mb-4">Transparent Pricing for Every Project</h3>
+            <p class="text-gray-600">Choose a plan that fits your budget and scope</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+            <!-- Starter -->
+            <div class="bg-white p-8 rounded-2xl border border-gray-200 flex flex-col hover:border-orange-500 transition-all">
+                <h4 class="text-xl font-bold mb-2">Starter Package</h4>
+                <p class="text-sm text-gray-500">Start from</p>
+                <div class="text-3xl font-bold mb-6 text-gray-900">$1000/mo</div>
+                <ul class="text-sm text-gray-600 space-y-4 mb-8 flex-grow">
+                    <li>• Ideal for small builds</li>
+                    <li>• Consultation & 2 revisions</li>
+                    <li>• Basic cost report</li>
+                </ul>
+                <button onclick="openPayment('Starter Package', '$1000')" class="w-full bg-gray-900 text-white py-3 rounded-xl font-semibold hover:bg-black transition">Subscribe Package</button>
+            </div>
+
+            <!-- Standard -->
+            <div class="bg-white p-8 rounded-2xl border-2 border-orange-500 flex flex-col shadow-xl relative md:scale-105 z-10">
+                <span class="absolute -top-4 left-1/2 -translate-x-1/2 bg-orange-500 text-white px-4 py-1 rounded-full text-xs font-bold uppercase">Most Popular</span>
+                <h4 class="text-xl font-bold mb-2">Standard Package</h4>
+                <p class="text-sm text-gray-500">Start from</p>
+                <div class="text-3xl font-bold mb-6 text-gray-900">$2000/mo</div>
+                <ul class="text-sm text-gray-600 space-y-4 mb-8 flex-grow">
+                    <li>• Mid-sized projects</li>
+                    <li>• Full project management</li>
+                    <li>• 3D renderings</li>
+                </ul>
+                <button onclick="openPayment('Standard Package', '$2000')" class="w-full bg-orange-500 text-white py-3 rounded-xl font-semibold hover:bg-orange-600 transition">Subscribe Package</button>
+            </div>
+
+            <!-- Premium -->
+            <div class="bg-white p-8 rounded-2xl border border-gray-200 flex flex-col hover:border-orange-500 transition-all">
+                <h4 class="text-xl font-bold mb-2">Premium Package</h4>
+                <p class="text-sm text-gray-500">Scale</p>
+                <div class="text-3xl font-bold mb-6 text-gray-900">Custom</div>
+                <ul class="text-sm text-gray-600 space-y-4 mb-8 flex-grow">
+                    <li>• Large-scale construction</li>
+                    <li>• Full lifecycle support</li>
+                    <li>• Premium materials sourcing</li>
+                </ul>
+                <button onclick="openPayment('Premium Package', 'Custom')" class="w-full bg-gray-900 text-white py-3 rounded-xl font-semibold hover:bg-black transition">Subscribe Package</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-3xl p-8 relative shadow-2xl">
+            <button onclick="closePayment()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-2xl">&times;</button>
+            
+            <h3 class="text-2xl font-bold mb-1">Checkout</h3>
+            <p id="selectedPlan" class="text-orange-600 font-semibold mb-6">Standard Package — $2000/mo</p>
+
+            <form class="space-y-4" onsubmit="handleForm(event)">
+                <div>
+                    <label class="block text-xs font-bold uppercase text-gray-500 mb-1">Cardholder Name</label>
+                    <input type="text" required class="w-full p-3 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-orange-500 outline-none" placeholder="John Doe">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-gray-500 mb-1">Card Number</label>
+                    <input type="text" required class="w-full p-3 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-orange-500 outline-none" placeholder="0000 0000 0000 0000">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-gray-500 mb-1">Expiry</label>
+                        <input type="text" required class="w-full p-3 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-orange-500 outline-none" placeholder="MM/YY">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-gray-500 mb-1">CVV</label>
+                        <input type="text" required class="w-full p-3 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-orange-500 outline-none" placeholder="123">
+                    </div>
+                </div>
+                <button type="submit" class="w-full bg-orange-500 text-white py-4 rounded-xl font-bold mt-4 hover:bg-orange-600 transition-all shadow-lg shadow-orange-200">
+                    Confirm & Pay
+                </button>
+                <p class="text-[10px] text-center text-gray-400 mt-4">Secured by 256-bit SSL encryption</p>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById('paymentModal');
+        const planText = document.getElementById('selectedPlan');
+
+        function openPayment(name, price) {
+            planText.innerText = `${name} — ${price}/mo`;
+            modal.classList.remove('hidden');
+            document.body.classList.add('modal-active');
+        }
+
+        function closePayment() {
+            modal.classList.add('hidden');
+            document.body.classList.remove('modal-active');
+        }
+
+        function handleForm(e) {
+            e.preventDefault();
+            alert("Payment successful! Welcome to Bricknet.");
+            closePayment();
+        }
+
+        // Close modal if user clicks outside of it
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closePayment();
+            }
+        }
+    </script>
+</body>
+</html>
